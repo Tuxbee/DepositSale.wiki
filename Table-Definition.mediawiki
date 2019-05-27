@@ -14,7 +14,7 @@ Il existe 2 types de contacts:
 * Client
 * Fournisseur
 
-[[https://github.com/julienalofs/CoderBrick/blob/master/CoderBrick/Wiki/img/canvas.png]]
+[[https://github.com/Tuxbee/DepositSale/blob/master/Wiki/ER/Contact.svg]]
 
 Un premier contact "anonymous" est ajouté et permettra de gérer d'éventuels clients non désireux d'être inscrit dans la base de données ou pour anonymiser les précédentes transactions (après la durée légale).
 
