@@ -3,12 +3,14 @@ Le projet consiste à créer une application de gestion de dépôt-vente.
 La base de données doit permettre : 
 * Gestion des contacts (fournisseurs et clients) : CRM
 * Gestion du stock : articles
-* Gestion des entrées / sorties : journal
-** Dépôt : entrée
-** Vente : sortie
+* Gestion des transactions : journal
+** Dépôt : entrée dans le stock
+** Retrait : sortie du stock sans génération monétaire
+** Vente : sortie du stock avec génération monétaire
+** Remboursement : sortie monétaire
 
 =La base de données=
-== Gestion des contacts==
+==Gestion des contacts==
 Une base de données de contacts est créées. 
 Il existe 2 types de contacts:
 * Client
@@ -51,3 +53,12 @@ Le client augmente les données de contact comme suit:
 ====Règles implicites====
 * Un client ne doit pas obligatoirement être inscrit dans la base de données pour profiter du service "dépôt-vente". Pour répondre aux aspects légaux, le journal de sortie permet de retracer la vente et éventuellement associer à une transaction bancaire un numéro de journal.
 
+==Gestion du stock==
+La gestion du stock permet principalement de gérer la liste des articles.
+Un article peut être dans différents états : 
+* En stock mais pas encore en magasin (pas de prix associé)
+* En magasin
+* Retiré
+* Vendu mais pas remboursé
+* Vendu et remboursé
+L'état d'un article peut être obtenu par analyse du journal des transactions.
