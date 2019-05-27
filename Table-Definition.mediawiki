@@ -32,7 +32,7 @@ Les informations suivantes sont considérées à propos des contacts :
 
 ====Règles implicites====
 * Un premier contact "anonymous" est ajouté et permet de gérer d'éventuels clients non désireux d'être inscrit dans la base de données ou pour anonymiser les précédentes transactions (après la durée légale).
-* Aucun journal d'association d'un contact à un service de publicité n'est géré dans cette version. A noter que pour réaliser cette opération, il serait nécessaire de créer un journal d'inscription et de désinscription permettant de retrouver par ID l'autorisation formelle du contact.
+* Aucun journal d'association d'un contact à un service de publicité n'est géré dans cette version. A noter que pour réaliser cette opération, il serait nécessaire de créer un journal incluant des événements d'inscription et de désinscription permettant de retrouver par ID l'autorisation formelle du contact.
 
 ===Fournisseur===
 Le fournisseur augmente les données de contact comme suit:
