@@ -65,11 +65,14 @@ Les informations suivantes sont considérées à propos des articles :
 * OPTIONAL : PhotoID (Foreign-key Photo)
 ====Règles implicites====
 * Un article peut être dans différents états (L'état d'un article peut être obtenu par analyse du journal des transactions.) : 
-** En stock mais pas encore en magasin (pas de prix associé)
-** En magasin (prix associé)
-** Retiré (une transaction de retrait associé à l'article est retrouvée)
+** En stock mais pas encore en magasin (pas de prix associé, ni de transaction associée à l'article)
+** En magasin (prix associé et aucune transaction associée à l'article)
+** Retiré (une transaction de retrait associée à l'article est retrouvée)
 ** Vendu mais pas remboursé (une transaction de vente est associé à l'article mais pas de remboursement)
 ** Vendu et remboursé (une transaction de vente et de remboursement sont associées à l'article)
+* Un article ne peut avoir été remboursé si il n'a pas été vendu.
+* Un article ne peut avoir été retiré s'il a été vendu.
+* Un article ne peut avoir été vendu s'il a été retiré
 
 ===Vêtement===
 Le vêtement augmente les données de l'article comme suit:
