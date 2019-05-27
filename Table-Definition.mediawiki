@@ -29,8 +29,8 @@ Les informations suivantes sont considérées à propos des contacts :
 ** PostCode : NVARCHAR (10)
 ** City : NVARCHAR (64)
 ** CountryCode : NCHAR (3)
-* OPTIONAL : NVARCHAR (256)
-* OPTIONAL : NVARCHAR (64)
+* OPTIONAL : Mail NVARCHAR (256)
+* OPTIONAL : Phone NVARCHAR (64)
 
 ====Règles implicites====
 * Un premier contact "anonymous" est ajouté et permet de gérer d'éventuels clients non désireux d'être inscrit dans la base de données ou pour anonymiser les précédentes transactions (après la durée légale).
@@ -51,14 +51,30 @@ Le client augmente les données de contact comme suit:
 * Primary Key : ID integer (Foreign-key Contact)
 
 ====Règles implicites====
-* Un client ne doit pas obligatoirement être inscrit dans la base de données pour profiter du service "dépôt-vente". Pour répondre aux aspects légaux, le journal de sortie permet de retracer la vente et éventuellement associer à une transaction bancaire un numéro de journal.
+* Un client du magasin ne doit pas obligatoirement être inscrit dans la base de données pour profiter du service "dépôt-vente". Pour répondre aux aspects légaux, le journal de sortie permet de retracer la vente et éventuellement associer à une transaction bancaire ou liquide à un numéro de journal.
 
 ==Gestion du stock==
-La gestion du stock permet principalement de gérer la liste des articles.
-Un article peut être dans différents états : 
-* En stock mais pas encore en magasin (pas de prix associé)
-* En magasin
-* Retiré
-* Vendu mais pas remboursé
-* Vendu et remboursé
-L'état d'un article peut être obtenu par analyse du journal des transactions.
+La gestion du stock permet principalement de gérer la liste des articles et le passage de l'article en magasin (assignation d'un prix catalogue).
+
+===Article===
+Les informations suivantes sont considérées à propos des articles :
+* Primary Key: ID integer (auto-increment)
+* Mandatory : Description  NVARCHAR (1024)
+* Mandatory : Type integer
+* OPTIONAL : CataloguePrice integer
+====Règles implicites====
+* Un article peut être dans différents états (L'état d'un article peut être obtenu par analyse du journal des transactions.) : 
+** En stock mais pas encore en magasin (pas de prix associé)
+** En magasin (prix associé)
+** Retiré (une transaction de retrait associé à l'article est retrouvée)
+** Vendu mais pas remboursé (une transaction de vente est associé à l'article mais pas de remboursement)
+** Vendu et remboursé (une transaction de vente et de remboursement sont associées à l'article)
+
+===Vêtement===
+Le vêtement augmente les données de l'article comme suit:
+* Primary Key : ID integer (Foreign-key Contact)
+* OPTIONAL : ColorName NVARCHAR (64)
+* OPTIONAL : ColorHexa integer
+* OPTIONAL : Size NVARCHAR(16)
+
+
