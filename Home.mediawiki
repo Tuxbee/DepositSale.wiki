@@ -1,0 +1,2 @@
+= DepositSale Index =
+* Table definition
