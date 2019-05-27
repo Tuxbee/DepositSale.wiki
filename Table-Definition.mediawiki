@@ -62,6 +62,7 @@ Les informations suivantes sont considérées à propos des articles :
 * Mandatory : Description  NVARCHAR (1024)
 * Mandatory : Type integer
 * OPTIONAL : CataloguePrice integer
+* OPTIONAL : PhotoID (Foreign-key Photo)
 ====Règles implicites====
 * Un article peut être dans différents états (L'état d'un article peut être obtenu par analyse du journal des transactions.) : 
 ** En stock mais pas encore en magasin (pas de prix associé)
@@ -77,4 +78,9 @@ Le vêtement augmente les données de l'article comme suit:
 * OPTIONAL : ColorHexa integer
 * OPTIONAL : Size NVARCHAR(16)
 
-
+===Photo===
+Une table des photos permet de retrouver des medias associés aux entités
+* Primary Key : ID integer (auto increment)
+* Mandatory : MediaName NVARCHAR (64)
+* Mandatory : MediaPath NVARCHAR (256)
+* OPTIONAL : MediaDescription NVARCHAR (1024)
