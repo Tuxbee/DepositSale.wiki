@@ -16,8 +16,7 @@ Il existe 2 types de contacts:
 
 [[https://github.com/Tuxbee/DepositSale/blob/master/Wiki/ER/Contact.svg]]
 
-Un premier contact "anonymous" est ajouté et permettra de gérer d'éventuels clients non désireux d'être inscrit dans la base de données ou pour anonymiser les précédentes transactions (après la durée légale).
-
+===Contact===
 Les informations suivantes sont considérées à propos des contacts :
 * Primary Key: ID integer (auto-increment)
 * Mandatory : FirstName NVARCHAR(64)
@@ -31,6 +30,9 @@ Les informations suivantes sont considérées à propos des contacts :
 * OPTIONAL : Mail (Text)
 * OPTIONAL : Téléphone (Text)
 
+Un premier contact "anonymous" est ajouté et permettra de gérer d'éventuels clients non désireux d'être inscrit dans la base de données ou pour anonymiser les précédentes transactions (après la durée légale).
+
+===Fournisseur===
 Un fournisseur doit obligatoirement être inscrit dans la base de données pour profiter du service "dépôt-vente", cela s'inscrit dans le cadre d'un contrat de vente. Les données relatives à ce contact seront supprimées après le délai imposé par le législateur. 
 L'adresse d'un fournisseur est obligatoire.
 Le fournisseur doit obligatoirement fournir un moyen de contact direct (email ou téléphone).
