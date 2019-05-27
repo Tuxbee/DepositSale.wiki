@@ -30,14 +30,24 @@ Les informations suivantes sont considérées à propos des contacts :
 * OPTIONAL : Mail (Text)
 * OPTIONAL : Téléphone (Text)
 
-Un premier contact "anonymous" est ajouté et permet de gérer d'éventuels clients non désireux d'être inscrit dans la base de données ou pour anonymiser les précédentes transactions (après la durée légale).
+====Règles implicites====
+* Un premier contact "anonymous" est ajouté et permet de gérer d'éventuels clients non désireux d'être inscrit dans la base de données ou pour anonymiser les précédentes transactions (après la durée légale).
+* Aucun journal d'association d'un contact à un service de publicité n'est géré dans cette version. A noter que pour réaliser cette opération, il serait nécessaire de créer un journal d'inscription et de désinscription permettant de retrouver par ID l'autorisation formelle du contact.
 
 ===Fournisseur===
-Un fournisseur doit obligatoirement être inscrit dans la base de données pour profiter du service "dépôt-vente", cela s'inscrit dans le cadre d'un contrat de vente. Les données relatives à ce contact seront supprimées après le délai imposé par le législateur. 
-L'adresse d'un fournisseur est obligatoire.
-Le fournisseur doit obligatoirement fournir un moyen de contact direct (email ou téléphone).
-Le fournisseur est définit comme suit : 
+Le fournisseur augmente les données de contact comme suit:
 * Primary Key : ID integer (Foreign-key Contact)
 * Mandatory : IBAN Information NVARCHAR (34)
 
-Un client ne doit pas obligatoirement être inscrit dans la base de données pour profiter du service "dépôt-vente", néanmoins la transaction de sortie sera enregistrée dans le journal. L'ID du 
+====Règles implicites====
+* Un fournisseur doit obligatoirement être inscrit dans la base de données pour profiter du service "dépôt-vente", cela s'inscrit dans le cadre d'un contrat de vente. Les données relatives à ce contact seront supprimées après le délai imposé par le législateur. 
+* L'adresse d'un fournisseur est obligatoire.
+* Le fournisseur doit obligatoirement fournir un moyen de contact direct (email ou téléphone).
+
+===Client===
+Le client augmente les données de contact comme suit:
+* Primary Key : ID integer (Foreign-key Contact)
+
+====Règles implicites====
+* Un client ne doit pas obligatoirement être inscrit dans la base de données pour profiter du service "dépôt-vente". Pour répondre aux aspects légaux, le journal de sortie permet de retracer la vente et éventuellement associer à une transaction bancaire un numéro de journal.
+
