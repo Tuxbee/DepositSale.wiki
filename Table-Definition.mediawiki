@@ -27,8 +27,8 @@ Les informations suivantes sont considérées à propos des contacts :
 ** PostCode : NVARCHAR (10)
 ** City : NVARCHAR (64)
 ** CountryCode : NCHAR (3)
-* OPTIONAL : Mail (Text)
-* OPTIONAL : Téléphone (Text)
+* OPTIONAL : NVARCHAR (256)
+* OPTIONAL : NVARCHAR (64)
 
 ====Règles implicites====
 * Un premier contact "anonymous" est ajouté et permet de gérer d'éventuels clients non désireux d'être inscrit dans la base de données ou pour anonymiser les précédentes transactions (après la durée légale).
