@@ -1,0 +1,9 @@
+= Le projet=
+Le projet consiste à créer une application de gestion de dépôt-vente.
+La base de données doit permettre : 
+* Gestion des contacts (fournisseurs et clients) : CRM
+* Gestion du stock : articles
+* Gestion des entrées / sorties : journal
+** Dépôt : entrée
+** Vente : sortie
+
