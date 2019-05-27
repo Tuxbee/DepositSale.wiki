@@ -118,6 +118,9 @@ Contient les événements de types O et 1 (entrées/sorties fournisseurs), l'év
 * Primary Key : ID integer (Foreign-key Journal)
 * Mandatory : IDfournisseur integer (Foreign-key Fournisseur)
 
+====Règles implicites====
+* Un reçu pourrait être demandé lors du retrait des articles et associés à l'ID.
+
 ===Articles FournisRetires===
 Cette table précise les articles Fournis/Retires lors d'un événement Stock-Fournisseur.
 Les informations suivantes sont considérées : 
@@ -131,6 +134,12 @@ Les informations suivantes sont considérées :
 Contient les événements de type 2, l'événement vente augmente les données de l'événement de base comme suit:
 * Primary Key : ID integer (Foreign-key Journal)
 * Mandatory : IDClient integer (Foreign-key Client)
+* Mandatory : TransactionType integer
+** 0 : bancaire
+** 1 : liquide
+
+====Règles implicites====
+* L'ID de vente devrait être utilisé en communication bancaire.
 
 ===Articles Vendus===
 Cette table précise les articles vendus lors d'un événement Vente.
@@ -146,9 +155,13 @@ Les informations suivantes sont considérées :
 Contient les événements de type 3, l'événement Remboursement augmente les données de l'événement de base comme suit:
 * Primary Key : ID integer (Foreign-key Journal)
 * Mandatory : IDfournisseur (Foreign-key Fournisseur)
+* Mandatory : TransactionType integer
+** 0 : bancaire
+** 1 : liquide
 
 ====Règles implicites====
 * L'ID de remboursement devrait être utilisé en communication bancaire.
+* Un reçu devrait être demandé en cas de remboursement en liquide.
 
 ===Articles Remboursés===
 Cette table précise les articles remboursés lors d'un événement Remboursement.
@@ -162,4 +175,11 @@ Les informations suivantes sont considérées :
 * Un article ne peut être remboursé qu'une fois (pas déjà présent dans les articles remboursés)
 * La marge pour le magasin est définie comme la somme des prix de vente des articles auxquels on retire la valeur du remboursement. (Doit-on considérer cette valeur comme la valeur ajoutée et dès lors en déduire la TVA ?)
 
-===Optimisation===
+==Optimisation==
+Les optimisations suivantes pourraient être réalisées : 
+* Spécifier dans l'article qu'il ne doit plus être considéré car un processus complet a été réalisé : 
+** Fournis puis retirés
+** Fournis, vendu et remboursé
+* Retirer une fois par an de la base de données les tuples correspondant à des processus terminés et ne conserver que les tuples en cours correspondant aux articles fournis, non retirés et non vendus ou non remboursés.
+** Suppression des tuples correspondant à des processus complets
+** Recréer une base de données à partir de la base de données en cours en ne conservant que les tuples correspondant à des processus incomplets et archiver la précédente.
