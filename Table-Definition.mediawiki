@@ -1,4 +1,4 @@
-= Le projet=
+=Le projet=
 Le projet consiste à créer une application de gestion de dépôt-vente.
 La base de données doit permettre : 
 * Gestion des contacts (fournisseurs et clients) : CRM
@@ -7,3 +7,34 @@ La base de données doit permettre :
 ** Dépôt : entrée
 ** Vente : sortie
 
+=La base de données=
+== Gestion des contacts==
+Une base de données de contacts est créées. 
+Il existe 2 types de contacts:
+* Client
+* Fournisseur
+
+
+Un premier contact "anonymous" est ajouté et permettra de gérer d'éventuels clients non désireux d'être inscrit dans la base de données ou pour anonymiser les précédentes transactions (après la durée légale).
+
+Les informations suivantes à propos des contacts sont considérées:
+* Primary Key: ID integer (auto-increment)
+* Mandatory : FirstName NVARCHAR(64)
+* Mandatory : LastName NVARCHAR(64)
+* Mandatory : RegisterDate Date
+* OPTIONAL : Adresse : 
+** StreetAddress : NVARCHAR (256)
+** PostCode : NVARCHAR (10)
+** City : NVARCHAR (64)
+** CountryCode : NCHAR (3)
+* OPTIONAL : Mail (Text)
+* OPTIONAL : Téléphone (Text)
+
+Un fournisseur doit obligatoirement être inscrit dans la base de données pour profiter du service "dépôt-vente", cela s'inscrit dans le cadre d'un contrat de vente. Les données relatives à ce contact seront supprimées après le délai imposé par le législateur. 
+L'adresse d'un fournisseur est obligatoire.
+Le fournisseur doit obligatoirement fournir un moyen de contact direct (email ou téléphone).
+Le fournisseur est définit comme suit : 
+* Primary Key : ID integer (Foreign-key Contact)
+* Mandatory : IBAN Information NVARCHAR (34)
+
+Un client ne doit pas obligatoirement être inscrit dans la base de données pour profiter du service "dépôt-vente", néanmoins la transaction de sortie sera enregistrée dans le journal. L'ID du 
