@@ -72,7 +72,7 @@ Les informations suivantes sont considérées à propos des articles :
 
 ===Vêtement===
 Le vêtement augmente les données de l'article comme suit:
-* Primary Key : ID integer (Foreign-key Contact)
+* Primary Key : ID integer (Foreign-key Article)
 * OPTIONAL : ColorName NVARCHAR (64)
 * OPTIONAL : ColorHexa integer
 * OPTIONAL : Size NVARCHAR(16)
