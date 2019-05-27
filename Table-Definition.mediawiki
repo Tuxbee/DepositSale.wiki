@@ -99,3 +99,67 @@ Il existe 4 types d'évenement:
 * Remboursement : sortie monétaire
 
 [[https://github.com/Tuxbee/DepositSale/blob/master/Wiki/ER/Journal.svg]]
+
+===Journal===
+Les informations suivantes sont considérées à propos d'un événement :
+* Primary Key : ID integer (auto increment)
+* Mandatory : EventDate Date
+* Mandatory : EventType integer
+** 0 : Dépôt
+** 1 : Retrait
+** 2 : Vente
+** 3 : Remboursement
+
+====Règles implicites====
+* Les événements sont entrés chronologiquement, il n'est pas possible d'avoir un retrait avant un dépôt associé aux mêmes articles.
+
+===Journal Stock-Fournisseur===
+Contient les événements de types O et 1 (entrées/sorties fournisseurs), l'événement stock-fournisseur augmente les données de l'événement de base comme suit:
+* Primary Key : ID integer (Foreign-key Journal)
+* Mandatory : IDfournisseur integer (Foreign-key Fournisseur)
+
+===Articles FournisRetires===
+Cette table précise les articles Fournis/Retires lors d'un événement Stock-Fournisseur.
+Les informations suivantes sont considérées : 
+* Mandatory : EventID integer (Foreign-key Journal Stock-Fournisseur)
+* Mandatory : ArticleID integer (Foreign-key Article)
+
+====Règles implicites====
+* La clé est la combinaison des 2 champs.
+
+===Vente===
+Contient les événements de type 2, l'événement vente augmente les données de l'événement de base comme suit:
+* Primary Key : ID integer (Foreign-key Journal)
+* Mandatory : IDClient integer (Foreign-key Client)
+
+===Articles Vendus===
+Cette table précise les articles vendus lors d'un événement Vente.
+Les informations suivantes sont considérées : 
+* Mandatory : EventID integer (Foreign-key Vente)
+* Mandatory : ArticleID integer (Foreign-key Article)
+* Mandatory : SellingPrice integer
+
+====Règles implicites====
+* Un article ne peut être vendu s'il a déjà été retiré (présent 2 fois dans Articles FournisRetires)
+
+===Remboursement===
+Contient les événements de type 3, l'événement Remboursement augmente les données de l'événement de base comme suit:
+* Primary Key : ID integer (Foreign-key Journal)
+* Mandatory : IDfournisseur (Foreign-key Fournisseur)
+
+====Règles implicites====
+* L'ID de remboursement devrait être utilisé en communication bancaire.
+
+===Articles Remboursés===
+Cette table précise les articles remboursés lors d'un événement Remboursement.
+Les informations suivantes sont considérées : 
+* Mandatory : EventID integer (Foreign-key Remboursement)
+* Mandatory : ArticleID integer (Foreign-key Article)
+* Mandatory : RefundPrice integer
+
+====Règles implicites====
+* Un article ne peut être remboursé qu'après avoir été vendu (présent dans articles vendus)
+* Un article ne peut être remboursé qu'une fois (pas déjà présent dans les articles remboursés)
+* La marge pour le magasin est définie comme la somme des prix de vente des articles auxquels on retire la valeur du remboursement. (Doit-on considérer cette valeur comme la valeur ajoutée et dès lors en déduire la TVA ?)
+
+===Optimisation===
