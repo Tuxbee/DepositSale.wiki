@@ -56,6 +56,8 @@ Le client augmente les données de contact comme suit:
 ==Gestion du stock==
 La gestion du stock permet principalement de gérer la liste des articles et le passage de l'article en magasin (assignation d'un prix catalogue).
 
+[[https://github.com/Tuxbee/DepositSale/blob/master/Wiki/ER/Article.svg]]
+
 ===Article===
 Les informations suivantes sont considérées à propos des articles :
 * Primary Key: ID integer (auto-increment)
