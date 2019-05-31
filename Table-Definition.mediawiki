@@ -92,7 +92,7 @@ Une table des photos permet de retrouver des medias associés aux entités
 
 ==Gestion des transactions==
 Une table de journalisation est créée
-Il existe 4 types d'évenement:
+Il existe 4 types d'événement:
 * Dépôt : entrée dans le stock
 * Retrait : sortie du stock sans génération monétaire
 * Vente : sortie du stock avec génération monétaire
