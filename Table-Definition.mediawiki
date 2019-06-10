@@ -62,7 +62,6 @@ La gestion du stock permet principalement de gérer la liste des articles et le 
 Les informations suivantes sont considérées à propos des articles :
 * Primary Key: ID integer (auto-increment)
 * Mandatory : Description  NVARCHAR (1024)
-* Mandatory : Type integer
 * OPTIONAL : CataloguePrice integer
 * OPTIONAL : PhotoID (Foreign-key Photo)
 ====Règles implicites====
@@ -104,11 +103,6 @@ Il existe 4 types d'événement:
 Les informations suivantes sont considérées à propos d'un événement :
 * Primary Key : ID integer (auto increment)
 * Mandatory : EventDate Date
-* Mandatory : EventType integer
-** 0 : Dépôt
-** 1 : Retrait
-** 2 : Vente
-** 3 : Remboursement
 
 ====Règles implicites====
 * Les événements sont entrés chronologiquement, il n'est pas possible d'avoir un retrait avant un dépôt associé aux mêmes articles.
